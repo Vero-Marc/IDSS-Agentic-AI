@@ -1,0 +1,19 @@
+[project]
+name = "idss-test-workspace"
+version = "0.1.0"
+description = "Monorepo workspace for IDSS microservices (Customer, Product, Order) with shared library"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0,<2",
+    "pytest>=8,<10",
+    "pydantic>=2.10,<3",
+]
+
+[tool.uv.workspace]
+members = [
+    "shared",
+    "services/customer_service",
+    "services/product_service",
+    "services/order_service",
+]
